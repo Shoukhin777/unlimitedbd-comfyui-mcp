@@ -1,0 +1,14 @@
+# UnlimitedBD ComfyUI MCP
+
+> Local MCP bridge for read-only ComfyUI queue and history status and explicitly enabled submission of one reviewed workflow template.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [Server](server.py)
+- [Core](core.py)
+- [Synthetic template](example-template.json)
+- [Protocol tests](test_protocol.py)
+
+Limits: Local stdio MCP only; fixed approved ComfyUI origin. Submission is off by default and requires an operator-reviewed API-format template and explicit opt-in. Only prompt text and seed can be supplied by the client. A template and upstream custom nodes must be trusted; this does not sandbox them. No queue cancellation, arbitrary graph submission, model downloads, output retrieval or actual image generation verification. The example graph is a synthetic substitution fixture, not a complete generative workflow. Upstream credentials are not supported; use a trusted local service or independently configured HTTPS endpoint. No retries after ambiguous submission.

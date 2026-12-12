@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-comfyui-mcp",
+  "title": "UnlimitedBD ComfyUI MCP",
+  "summary": "Local MCP bridge for read-only ComfyUI queue and history status and explicitly enabled submission of one reviewed workflow template.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+; MCP SDK 2.3.0; separate ComfyUI installation",
+  "dependencies": [
+    "mcp==2.3.0"
+  ],
+  "interface": {
+    "kind": "mcp-stdio",
+    "example": "python server.py --origin APPROVED_ROOT_ORIGIN",
+    "inputs": "Prompt ID or, only in opt-in mode, bounded prompt text and seed. Operator supplies root origin and reviewed workflow at startup.",
+    "outputs": "Minimized queue counts, prompt status, capabilities or queued prompt ID.",
+    "limitations": "Local stdio MCP only; fixed approved ComfyUI origin. Submission is off by default and requires an operator-reviewed API-format template and explicit opt-in. Only prompt text and seed can be supplied by the client. A template and upstream custom nodes must be trusted; this does not sandbox them. No queue cancellation, arbitrary graph submission, model downloads, output retrieval or actual image generation verification. The example graph is a synthetic substitution fixture, not a complete generative workflow. Upstream credentials are not supported; use a trusted local service or independently configured HTTPS endpoint. No retries after ambiguous submission."
+  },
+  "source_files": [
+    "core.py",
+    "server.py"
+  ],
+  "test_files": [
+    "test_core.py",
+    "test_protocol.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "comfyui",
+    "mcp",
+    "model-context-protocol",
+    "image-generation",
+    "ai-agents",
+    "workflow",
+    "python",
+    "automation",
+    "open-source",
+    "unlimitedbd-labs"
+  ],
+  "hashtags": [
+    "#Comfyui",
+    "#Mcp",
+    "#ModelContextProtocol",
+    "#ImageGeneration",
+    "#AiAgents",
+    "#Workflow",
+    "#Python",
+    "#Automation",
+    "#OpenSource",
+    "#UnlimitedbdLabs"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "discovery_text": "Local MCP bridge for read-only ComfyUI queue and history status and explicitly enabled submission of one reviewed workflow template. Local stdio MCP only; fixed approved ComfyUI origin. Submission is off by default and requires an operator-reviewed API-format template and explicit opt-in. Only prompt text and seed can be supplied by the client. A template and upstream custom nodes must be trusted; this does not sandbox them. No queue cancellation, arbitrary graph submission, model downloads, output retrieval or actual image generation verification. The example graph is a synthetic substitution fixture, not a complete generative workflow. Upstream credentials are not supported; use a trusted local service or independently configured HTTPS endpoint. No retries after ambiguous submission.",
+  "metadata_format": "Custom discovery metadata; not execution authorization."
+}
